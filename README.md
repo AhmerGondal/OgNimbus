@@ -1,5 +1,3 @@
-# 🌩️ OGNimbus — Predictive Analytics Platform
-
 **OGNimbus** is an end-to-end oilfield production forecasting and visualization platform.  
 It combines robust statistical decline-curve models, continuity anchoring, and bootstrap uncertainty estimation into an easy-to-use web dashboard.  
 Built entirely with **FastAPI + React + ECharts**, it enables engineers and executives to view **Oil, Gas, and Water** forecasts with calibrated probabilistic bands.
@@ -51,3 +49,122 @@ Fetch normalized production history.
 { "lease": "...", "actual": [...] }
 
 
+### GET /api/forecast
+Run model fitting and forecast generation.
+
+Params:
+from, thru, lease, horizon, streams
+
+Returns:
+```json
+{
+
+"params": { "...": "..." },
+
+"forecast": {
+
+"Oil": [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }],
+
+"Gas": [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }],
+
+"Water": [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }]
+
+},
+
+"anomalies": {
+
+"Oil": [{ "date": "YYYY-MM-DD", "score": 0.0, "label": "low|high" }],
+
+"Gas": [{ "date": "YYYY-MM-DD", "score": 0.0, "label": "low|high" }],
+
+"Water": [{ "date": "YYYY-MM-DD", "score": 0.0, "label": "low|high" }]
+
+},
+
+"metrics": {
+
+"train": { "rmse_log": 0.0, "mape": 0.0 },
+
+"holdout": { "rmse_log": 0.0, "mape": 0.0 }
+
+}
+}
+```
+
+### GET /api/overlay
+Unified endpoint returning both actuals and forecasts for quick plotting.
+
+Params:
+from, thru, lease, horizon, streams
+
+Returns:
+```json
+{
+
+"params": { "...": "..." },
+
+"actual": {
+
+"Oil": [{ "date": "YYYY-MM-DD", "value": 0 }],
+
+"Gas": [{ "date": "YYYY-MM-DD", "value": 0 }],
+
+"Water": [{ "date": "YYYY-MM-DD", "value": 0 }]
+
+},
+
+"forecast": {
+
+"Oil": [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }],
+
+"Gas": [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }],
+
+"Water": [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }]
+
+},
+
+"metrics": {
+
+"train": { "rmse_log": 0.0, "mape": 0.0 },
+
+"holdout": { "rmse_log": 0.0, "mape": 0.0 }
+
+},
+
+"meta": {
+
+"yScale": "log",
+
+"api_version": "3",
+
+"units": { "Oil": "bbl", "Gas": "mcf", "Water": "bbl" },
+
+"note": "forecast bands are p10/p50/p90; metrics include train/holdout rmse_log,mape"
+
+}
+}
+```
+
+---
+
+## 💻 Frontend Features
+
+- Live chart with Actual vs Forecast overlays (Oil, Gas, Water)
+- Toggle log scale, forecast horizon, and stream visibility
+- Lightweight, single-page React UI powered by ECharts
+- 💡 Tip: right-click → Save image as… to export charts
+
+---
+
+## ⚙️ Local Development
+
+### 1️⃣ Backend (FastAPI)
+bash +cd backend +cp .env.example .env +# Set your OGP_API_KEY +uvicorn main:app --reload +
+
+### 2️⃣ Frontend (React)
+bash +cd frontend +npm install +npm start +
+
+Default URLs
+- Dashboard → http://localhost:3000
+
+- API server → http://127.0.0.1:8000
