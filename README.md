@@ -41,109 +41,70 @@ Real-time visualization of actual vs forecast streams with dynamic toggles, log 
 ### `GET /api/series`
 Fetch normalized production history.
 
-**Params:**  
-`from`, `thru`, `lease`
+Params:
+from, thru, lease
 
-**Returns:**  
-```json
-{ "lease": "...", "actual": [...] }
+Returns (JSON):
+{
+  "lease": "...",
+  "actual": [...]
+}
 
-
-### GET /api/forecast
+### `GET /api/forecast`
 Run model fitting and forecast generation.
 
 Params:
 from, thru, lease, horizon, streams
 
-Returns:
-```json
+Returns (JSON):
 {
-
-"params": { "...": "..." },
-
-"forecast": {
-
-"Oil": [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }],
-
-"Gas": [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }],
-
-"Water": [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }]
-
-},
-
-"anomalies": {
-
-"Oil": [{ "date": "YYYY-MM-DD", "score": 0.0, "label": "low|high" }],
-
-"Gas": [{ "date": "YYYY-MM-DD", "score": 0.0, "label": "low|high" }],
-
-"Water": [{ "date": "YYYY-MM-DD", "score": 0.0, "label": "low|high" }]
-
-},
-
-"metrics": {
-
-"train": { "rmse_log": 0.0, "mape": 0.0 },
-
-"holdout": { "rmse_log": 0.0, "mape": 0.0 }
-
+  "params": { "...": "..." },
+  "forecast": {
+    "Oil":   [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }],
+    "Gas":   [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }],
+    "Water": [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }]
+  },
+  "anomalies": {
+    "Oil":   [{ "date": "YYYY-MM-DD", "score": 0.0, "label": "low|high" }],
+    "Gas":   [{ "date": "YYYY-MM-DD", "score": 0.0, "label": "low|high" }],
+    "Water": [{ "date": "YYYY-MM-DD", "score": 0.0, "label": "low|high" }]
+  },
+  "metrics": {
+    "train":   { "rmse_log": 0.0, "mape": 0.0 },
+    "holdout": { "rmse_log": 0.0, "mape": 0.0 }
+  }
 }
-}
-```
 
-### GET /api/overlay
+### `GET /api/overlay`
 Unified endpoint returning both actuals and forecasts for quick plotting.
 
 Params:
 from, thru, lease, horizon, streams
 
-Returns:
-```json
+Returns (JSON):
 {
-
-"params": { "...": "..." },
-
-"actual": {
-
-"Oil": [{ "date": "YYYY-MM-DD", "value": 0 }],
-
-"Gas": [{ "date": "YYYY-MM-DD", "value": 0 }],
-
-"Water": [{ "date": "YYYY-MM-DD", "value": 0 }]
-
-},
-
-"forecast": {
-
-"Oil": [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }],
-
-"Gas": [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }],
-
-"Water": [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }]
-
-},
-
-"metrics": {
-
-"train": { "rmse_log": 0.0, "mape": 0.0 },
-
-"holdout": { "rmse_log": 0.0, "mape": 0.0 }
-
-},
-
-"meta": {
-
-"yScale": "log",
-
-"api_version": "3",
-
-"units": { "Oil": "bbl", "Gas": "mcf", "Water": "bbl" },
-
-"note": "forecast bands are p10/p50/p90; metrics include train/holdout rmse_log,mape"
-
+  "params": { "...": "..." },
+  "actual": {
+    "Oil":   [{ "date": "YYYY-MM-DD", "value": 0 }],
+    "Gas":   [{ "date": "YYYY-MM-DD", "value": 0 }],
+    "Water": [{ "date": "YYYY-MM-DD", "value": 0 }]
+  },
+  "forecast": {
+    "Oil":   [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }],
+    "Gas":   [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }],
+    "Water": [{ "date": "YYYY-MM-DD", "p10": 0, "p50": 0, "p90": 0 }]
+  },
+  "metrics": {
+    "train":   { "rmse_log": 0.0, "mape": 0.0 },
+    "holdout": { "rmse_log": 0.0, "mape": 0.0 }
+  },
+  "meta": {
+    "yScale": "log",
+    "api_version": "3",
+    "units": { "Oil": "bbl", "Gas": "mcf", "Water": "bbl" },
+    "note": "forecast bands are p10/p50/p90; metrics include train/holdout rmse_log,mape"
+  }
 }
-}
-```
 
 ---
 
@@ -166,5 +127,4 @@ bash +cd frontend +npm install +npm start +
 
 Default URLs
 - Dashboard → http://localhost:3000
-
 - API server → http://127.0.0.1:8000
