@@ -3,6 +3,7 @@
 **OGNimbus** is an end-to-end oilfield production forecasting and visualization platform.  
 It combines robust statistical decline-curve models, continuity anchoring, and bootstrap uncertainty estimation into an easy-to-use web dashboard.  
 Built entirely with **FastAPI + React + ECharts**, it enables engineers and executives to view **Oil, Gas, and Water** forecasts with calibrated probabilistic bands.
+<img width="1014" height="629" alt="image" src="https://github.com/user-attachments/assets/726522e6-9b09-4e4c-8e92-edf59e1b0ad5" />
 
 ---
 
